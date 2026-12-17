@@ -519,13 +519,23 @@ function addCover(pptx: pptxgen, settings: PresentationSettings): void {
     { bold: true, align: "center" },
   );
   if (settings.pageTitle.subTitle.content) {
+    const subtitleWidth = SLIDE_WIDTH - 200;
+    const subtitleHeight = Math.max(
+      100,
+      lineHeight(settings.pageTitle.subTitle.fontSize) *
+        estimatedLines(
+          settings.pageTitle.subTitle.content,
+          subtitleWidth,
+          settings.pageTitle.subTitle.fontSize,
+        ),
+    );
     drawText(
       slide,
       settings.pageTitle.subTitle.content,
       100,
       400,
-      SLIDE_WIDTH - 200,
-      100,
+      subtitleWidth,
+      subtitleHeight,
       settings.pageTitle.subTitle.fontSize,
       settings.color.secondary,
       { align: "center" },

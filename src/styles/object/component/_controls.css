@@ -131,6 +131,22 @@
     background-color: #f3f7fe;
   }
 }
+.c-field textarea {
+  min-height: 5rem;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  outline-offset: 0;
+  resize: vertical;
+
+  &:focus-visible {
+    border-color: var(--color-brand);
+    background-color: #f3f7fe;
+  }
+}
 .c-field--inline {
   flex-direction: row;
   align-items: center;

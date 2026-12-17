@@ -217,8 +217,8 @@ export function SettingsDialog({
             </label>
             <label className="c-field">
               <span>サブタイトル</span>
-              <input
-                type="text"
+              <textarea
+                rows={3}
                 value={settings.pageTitle.subTitle.content}
                 onChange={(e) =>
                   onChange({
