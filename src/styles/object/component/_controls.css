@@ -139,6 +139,8 @@
   color: var(--color-text);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-sm);
+  field-sizing: content;
+  min-height: 1lh;
   outline-offset: 0;
   resize: vertical;
 

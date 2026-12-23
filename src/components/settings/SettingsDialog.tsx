@@ -37,6 +37,18 @@ const COLOR_LABELS: Record<ColorKey, string> = {
   tableHeader: "表ヘッダー",
 };
 
+const FONT_RANGES: Record<FontKey, { min: number; max: number }> = {
+  title: { min: 12, max: 180 },
+  subTitle: { min: 12, max: 140 },
+  text: { min: 12, max: 100 },
+  code: { min: 10, max: 100 },
+  formula: { min: 12, max: 140 },
+};
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
+}
+
 export function SettingsDialog({
   open,
   settings,
@@ -97,7 +109,8 @@ export function SettingsDialog({
             <label className="c-field">
               <span>スライドの余白（px）</span>
               <input
-                type="text"
+                type="number"
+                step={1}
                 min={0}
                 max={200}
                 value={settings.margin}
@@ -105,12 +118,19 @@ export function SettingsDialog({
                   if (!/^\d*$/.test(e.target.value)) return;
                   onChange({ ...settings, margin: Number(e.target.value) });
                 }}
+                onBlur={() =>
+                  onChange({
+                    ...settings,
+                    margin: clamp(settings.margin, 0, 200),
+                  })
+                }
               />
             </label>
             <label className="c-field">
               <span>要素の間隔（px）</span>
               <input
-                type="text"
+                type="number"
+                step={1}
                 min={0}
                 max={80}
                 value={settings.gap}
@@ -118,6 +138,9 @@ export function SettingsDialog({
                   if (!/^\d*$/.test(e.target.value)) return;
                   onChange({ ...settings, gap: Number(e.target.value) });
                 }}
+                onBlur={() =>
+                  onChange({ ...settings, gap: clamp(settings.gap, 0, 80) })
+                }
               />
             </label>
           </div>
@@ -129,14 +152,25 @@ export function SettingsDialog({
               <label className="c-field" key={key}>
                 <span>{FONT_LABELS[key]}</span>
                 <input
-                  type="text"
-                  min={10}
-                  max={180}
+                  type="number"
+                  step={1}
+                  min={FONT_RANGES[key].min}
+                  max={FONT_RANGES[key].max}
                   value={settings.fontSize[key]}
                   onChange={(e) => {
                     if (!/^\d*$/.test(e.target.value)) return;
                     updateFont(key, Number(e.target.value));
                   }}
+                  onBlur={() =>
+                    updateFont(
+                      key,
+                      clamp(
+                        settings.fontSize[key],
+                        FONT_RANGES[key].min,
+                        FONT_RANGES[key].max,
+                      ),
+                    )
+                  }
                 />
               </label>
             ))}
@@ -176,8 +210,8 @@ export function SettingsDialog({
           <div className="p-settings__fields">
             <label className="c-field">
               <span>タイトル</span>
-              <input
-                type="text"
+              <textarea
+                rows={3}
                 value={settings.pageTitle.title.content}
                 onChange={(e) =>
                   onChange({
@@ -196,7 +230,8 @@ export function SettingsDialog({
             <label className="c-field">
               <span>文字サイズ（px）</span>
               <input
-                type="text"
+                type="number"
+                step={1}
                 min={20}
                 max={180}
                 value={settings.pageTitle.title.fontSize}
@@ -213,6 +248,22 @@ export function SettingsDialog({
                     },
                   });
                 }}
+                onBlur={() =>
+                  onChange({
+                    ...settings,
+                    pageTitle: {
+                      ...settings.pageTitle,
+                      title: {
+                        ...settings.pageTitle.title,
+                        fontSize: clamp(
+                          settings.pageTitle.title.fontSize,
+                          20,
+                          180,
+                        ),
+                      },
+                    },
+                  })
+                }
               />
             </label>
             <label className="c-field">
@@ -237,7 +288,8 @@ export function SettingsDialog({
             <label className="c-field">
               <span>文字サイズ（px）</span>
               <input
-                type="text"
+                type="number"
+                step={1}
                 min={12}
                 max={140}
                 value={settings.pageTitle.subTitle.fontSize}
@@ -254,6 +306,22 @@ export function SettingsDialog({
                     },
                   });
                 }}
+                onBlur={() =>
+                  onChange({
+                    ...settings,
+                    pageTitle: {
+                      ...settings.pageTitle,
+                      subTitle: {
+                        ...settings.pageTitle.subTitle,
+                        fontSize: clamp(
+                          settings.pageTitle.subTitle.fontSize,
+                          12,
+                          140,
+                        ),
+                      },
+                    },
+                  })
+                }
               />
             </label>
           </div>
@@ -285,7 +353,8 @@ export function SettingsDialog({
             <label className="c-field">
               <span>文字サイズ（px）</span>
               <input
-                type="text"
+                type="number"
+                step={1}
                 min={8}
                 max={48}
                 value={settings.pageNumber.fontSize}
@@ -299,6 +368,19 @@ export function SettingsDialog({
                     },
                   });
                 }}
+                onBlur={() =>
+                  onChange({
+                    ...settings,
+                    pageNumber: {
+                      ...settings.pageNumber,
+                      fontSize: clamp(
+                        settings.pageNumber.fontSize,
+                        8,
+                        48,
+                      ),
+                    },
+                  })
+                }
               />
             </label>
           </div>

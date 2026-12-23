@@ -292,7 +292,10 @@ export function CoverSlide({ settings }: { settings: PresentationSettings }) {
     >
       <h1
         className="c-slide__cover-title"
-        style={{ fontSize: settings.pageTitle.title.fontSize }}
+        style={{
+          fontSize: settings.pageTitle.title.fontSize,
+          whiteSpace: "pre-line",
+        }}
       >
         {settings.pageTitle.title.content}
       </h1>

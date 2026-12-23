@@ -13,12 +13,8 @@ function numberInRange(
   min: number,
   max: number,
 ): number {
-  return typeof value === "number" &&
-    Number.isFinite(value) &&
-    value >= min &&
-    value <= max
-    ? value
-    : fallback;
+  if (typeof value !== "number" || !Number.isFinite(value)) return fallback;
+  return Math.min(max, Math.max(min, value));
 }
 
 function color(value: unknown, fallback: string): string {

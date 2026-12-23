@@ -208,6 +208,7 @@
   line-height: 1.18;
   max-width: 100%;
   overflow-wrap: anywhere;
+  white-space: pre-line;
 }
 .c-slide__cover-subtitle {
   color: var(--slide-secondary);

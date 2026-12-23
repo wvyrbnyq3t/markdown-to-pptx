@@ -504,16 +504,38 @@ function drawElement(
   return height;
 }
 
+export function coverTitleLayout(
+  content: string,
+  fontSize: number,
+  width: number,
+): { y: number; height: number; subtitleY: number } {
+  const titleLines = estimatedLines(content, width, fontSize);
+  const titleHeight =
+    150 + Math.max(0, titleLines - 1) * lineHeight(fontSize);
+  const titleOffset = (titleHeight - 150) / 2;
+  return {
+    y: 235 - titleOffset,
+    height: titleHeight,
+    subtitleY: 400 + titleOffset,
+  };
+}
+
 function addCover(pptx: pptxgen, settings: PresentationSettings): void {
   const slide = pptx.addSlide();
   slide.background = { color: pptColor(settings.color.background) };
+  const titleWidth = SLIDE_WIDTH - 180;
+  const titleLayout = coverTitleLayout(
+    settings.pageTitle.title.content,
+    settings.pageTitle.title.fontSize,
+    titleWidth,
+  );
   drawText(
     slide,
     settings.pageTitle.title.content,
     90,
-    235,
-    SLIDE_WIDTH - 180,
-    150,
+    titleLayout.y,
+    titleWidth,
+    titleLayout.height,
     settings.pageTitle.title.fontSize,
     settings.color.primary,
     { bold: true, align: "center" },
@@ -533,7 +555,7 @@ function addCover(pptx: pptxgen, settings: PresentationSettings): void {
       slide,
       settings.pageTitle.subTitle.content,
       100,
-      400,
+      titleLayout.subtitleY,
       subtitleWidth,
       subtitleHeight,
       settings.pageTitle.subTitle.fontSize,

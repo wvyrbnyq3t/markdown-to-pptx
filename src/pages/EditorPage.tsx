@@ -78,6 +78,7 @@ export function EditorPage() {
   const imageInputRef = useRef<HTMLInputElement>(null);
   const projectInputRef = useRef<HTMLInputElement>(null);
   const imageOperationRef = useRef(false);
+  const settingsSaveFailedRef = useRef(false);
   const latestHistoryRef = useRef(history);
   latestHistoryRef.current = history;
   const selectionRef = useRef({ start: 0, end: 0 });
@@ -86,7 +87,16 @@ export function EditorPage() {
 
   const slides = useMemo(() => parseMarkdown(history.text), [history.text]);
   useEffect(() => saveMarkdown(history.text), [history.text]);
-  useEffect(() => saveSettings(settings), [settings]);
+  useEffect(() => {
+    const saved = saveSettings(settings);
+    if (!saved && !settingsSaveFailedRef.current) {
+      notify(
+        "設定をブラウザに保存できませんでした。空き容量を確認してください。",
+        "error",
+      );
+    }
+    settingsSaveFailedRef.current = !saved;
+  }, [settings, notify]);
   useEffect(() => {
     try {
       localStorage.setItem(PANEL_WIDTH_KEY, String(panelWidth));

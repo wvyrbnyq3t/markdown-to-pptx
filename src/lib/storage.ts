@@ -36,10 +36,11 @@ export function loadSettings(): PresentationSettings {
   }
 }
 
-export function saveSettings(settings: PresentationSettings): void {
+export function saveSettings(settings: PresentationSettings): boolean {
   try {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    return true;
   } catch {
-    /* 保存不能なブラウザでは編集を継続 */
+    return false;
   }
 }
